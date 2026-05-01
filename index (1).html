@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History of English Literature</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0d0b;
+    --bg2: #161410;
+    --bg3: #1e1b17;
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --cream: #f2ead8;
+    --muted: #8a8070;
+    --border: rgba(201,168,76,0.18);
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-ornament {
+    font-size: 1rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0.8;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700;
+    color: var(--gold2);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.2rem;
+  }
+  .header-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    font-style: italic;
+  }
+  .header-line {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 2rem 1.5rem 1rem;
+  }
+  .filter-btn {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0e0d0b;
+    font-weight: 600;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 6rem;
+  }
+
+  /* ── AGE CARD ── */
+  .age-card {
+    margin-bottom: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg2);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .age-card:hover { border-color: rgba(201,168,76,0.4); }
+  .age-card.open { border-color: rgba(201,168,76,0.5); }
+
+  .age-header {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.4rem 1.8rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .age-header:hover { background: rgba(201,168,76,0.04); }
+
+  .age-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0.5;
+    min-width: 44px;
+    line-height: 1;
+    transition: opacity 0.3s;
+  }
+  .age-card.open .age-num { opacity: 1; }
+
+  .age-icon {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .age-title-wrap { flex: 1; }
+  .age-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+  .age-period {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .age-arrow {
+    color: var(--gold);
+    opacity: 0.5;
+    font-size: 1.1rem;
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1), opacity 0.3s;
+    flex-shrink: 0;
+  }
+  .age-card.open .age-arrow { transform: rotate(180deg); opacity: 1; }
+
+  /* ── BODY ── */
+  .age-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.55s cubic-bezier(.4,0,.2,1);
+  }
+  .age-body-inner {
+    padding: 0 1.8rem 1.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .sections-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 1.4rem 0 14px;
+  }
+  @media (max-width: 600px) { .sections-grid { grid-template-columns: 1fr; } }
+
+  .section-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+  }
+  .section-box.full { grid-column: 1 / -1; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 8px;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+  }
+  .section-text {
+    font-size: 0.95rem;
+    color: #c8bfa8;
+    line-height: 1.72;
+  }
+
+  .connection-box {
+    margin: 14px 0;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .connection-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .connection-text {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #d4c9a8;
+    line-height: 1.75;
+  }
+
+  .works-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1rem;
+  }
+  .work-pill {
+    font-size: 0.8rem;
+    font-style: italic;
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--bg3);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .work-pill:hover { border-color: var(--gold); color: var(--gold2); }
+
+  .writers-line {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .writers-line strong {
+    color: var(--gold);
+    opacity: 0.85;
+    font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-style: italic;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  footer p { line-height: 1.8; }
+
+  /* ── SCROLL REVEAL ── */
+  .age-card {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeUp 0.5s forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">✦ A Complete Study Guide ✦</div>
+  <h1>History of English Literature</h1>
+  <p class="header-sub">Historical background, literary movements, key characteristics, and how society shaped every word ever written.</p>
+  <div class="header-line"></div>
+</header>
+
+<div class="filter-wrap">
+  <button class="filter-btn active" data-filter="all">All Ages</button>
+  <button class="filter-btn" data-filter="early">Early Periods</button>
+  <button class="filter-btn" data-filter="middle">Middle Periods</button>
+  <button class="filter-btn" data-filter="modern">Modern Periods</button>
+</div>
+
+<main id="mainList"></main>
+
+<footer>
+  <p>The Big Idea: <em>Society always creates literature.</em> When life was dangerous and tribal, people wrote about war heroes. When the Church got corrupt, writers mocked priests. When factories poisoned cities, poets escaped into nature. When World War I killed millions, writers shattered the neat structure of storytelling itself.</p>
+  <p style="margin-top:1rem; opacity:0.5; font-size:0.8rem;">Literature is never just stories — it is always a mirror of its time.</p>
+</footer>
+
+<script>
+const ages = [
+  {
+    num:"01", icon:"⚔", era:"early",
+    name:"Old English / Anglo-Saxon Period",
+    period:"450 – 1066 AD",
+    iconBg:"rgba(100,80,40,0.25)",
+    background:"Anglo-Saxon tribes from Germany invaded Britain after Roman rule ended. Life was tribal, dangerous, and full of war. People lived in small communities ruled by kings and warriors. Christianity was just arriving, mixing with old pagan traditions. There was no printing press — everything was handwritten by monks in monasteries.",
+    society:"People lived in constant fear — of enemies, nature, and death. Loyalty to your king or lord was everything. If you lost your lord, you were lost forever. Women had little power. Life was short and brutal. Monks were often the only educated people. Survival depended entirely on the warrior community around you.",
+    characteristics:"Literature was oral — poems were spoken aloud, not written. Stories celebrated bravery, loyalty, and fate. A dark, heavy tone prevailed. Alliteration (repeating consonants) was the main poetic tool. Themes: heroism, loss, exile, and Christian faith blending with pagan tradition. Most works are anonymous — no individual authorship.",
+    connection:"Because life was so dangerous, people valued warriors and loyalty — so literature celebrated these above all. Monks wrote down stories, blending pagan heroism with Christian morality. The loneliness in poems like 'The Wanderer' reflects real social exile — lose your lord, lose everything. Death was so common that fate (wyrd) became the dominant literary theme.",
+    works:["Beowulf","The Wanderer","The Seafarer","Caedmon's Hymn","The Dream of the Rood"],
+    writers:"Anonymous poets · Caedmon · Cynewulf · Bede"
+  },
+  {
+    num:"02", icon:"🏰", era:"early",
+    name:"Middle English Period",
+    period:"1066 – 1485 AD",
+    iconBg:"rgba(40,70,120,0.25)",
+    background:"William the Conqueror from Normandy (France) invaded England in 1066. He brought French language and culture. England now had three languages: Latin (for church), French (for nobles), English (for ordinary people). The Black Death killed nearly half of Europe's population in the 1340s, utterly transforming society and the power of the Church.",
+    society:"Feudal system — King at top, then lords, then knights, then peasants. The Church was enormously powerful. After the Black Death, workers became scarce and started demanding better conditions — early class conflict. Universities began to form. Trade grew. People started openly questioning the Church's corruption and authority for the first time.",
+    characteristics:"English slowly became the main literary language again. Romance stories (knights, love, chivalry) became popular. Allegory — using characters to represent ideas like Sin or Virtue. Satire — mocking the Church and corrupt society. Humor began appearing in literature. Mystery and morality plays brought religious stories to ordinary people through public performance.",
+    connection:"The Black Death shook people's faith — if God is good, why did millions die? This doubt appears in literature as moral questioning and dark humor. The Church's corruption (priests taking money, living in luxury) led Chaucer to satirize priests and monks openly in The Canterbury Tales. The mixing of French and English created a rich, layered new literary language.",
+    works:["The Canterbury Tales","Sir Gawain and the Green Knight","Piers Plowman","Troilus and Criseyde","Le Morte d'Arthur"],
+    writers:"Geoffrey Chaucer · William Langland · John Gower · Thomas Malory"
+  },
+  {
+    num:"03", icon:"🌅", era:"middle",
+    name:"The Renaissance / Elizabethan Age",
+    period:"1485 – 1660 AD",
+    iconBg:"rgba(120,60,20,0.25)",
+    background:"The Renaissance ('rebirth') came from Italy — a rediscovery of ancient Greek and Roman learning. The printing press (1440s) spread ideas rapidly. Queen Elizabeth I ruled during a golden age of exploration, trade, and art. England was becoming a world power through sea exploration. Shakespeare was born in this era and transformed English literature forever.",
+    society:"A middle class of merchants and educated people was growing for the first time. People began to believe in human potential — not just God's will. Women still had no public power, but Elizabeth herself showed what a woman could achieve. London was crowded, lively, and full of theaters. Education spread through printing. New ideas from Europe transformed all thinking.",
+    characteristics:"Humanism — belief that humans matter and reason is important. Drama exploded — plays became hugely popular for all social classes. Sonnets (14-line love poems) flourished. Rich, ornate, elaborate language. Classical references to Greek and Roman mythology. Individualism — the unique person matters. Blank verse (unrhymed iambic pentameter) dominated poetry.",
+    connection:"As trade brought wealth and education spread through printing, people wanted stories about human achievement, love, ambition, and power — not just religious obedience. Shakespeare's plays reflect Elizabethan anxieties: power, betrayal, jealousy — things a rising society worried about. The theater brought all social classes together, reflecting a society in dramatic social flux.",
+    works:["Hamlet","Macbeth","Romeo and Juliet","The Faerie Queene","Doctor Faustus","Shakespeare's Sonnets","Volpone"],
+    writers:"William Shakespeare · Christopher Marlowe · Edmund Spenser · Philip Sidney · Ben Jonson · John Donne"
+  },
+  {
+    num:"04", icon:"✝", era:"middle",
+    name:"The Puritan / Commonwealth Age",
+    period:"1640 – 1660 AD",
+    iconBg:"rgba(30,70,40,0.25)",
+    background:"A civil war erupted between King Charles I and Parliament. The Puritans (strict Christians) won — King Charles was executed in 1649, and England briefly had no king. Oliver Cromwell ruled as Lord Protector. Theaters were closed. Public festivals were banned. The entire mood of public life became serious, plain, and intensely religious.",
+    society:"Society became morally strict — no dancing, no theaters, plain clothing, no Sunday celebrations. But people were deeply divided politically and religiously. When Cromwell died, England quickly brought back the king (Charles II) in 1660. It was a time of political chaos, civil war trauma, and intense religious debate about faith and the right way to govern.",
+    characteristics:"Puritans valued plain, honest language — no fancy decoration. Religious themes dominated all writing. Epic poetry (long, serious, morally grand works). Moral instruction — literature must teach you how to live righteously before God. Personal faith and individual conscience were central. Writing became a powerful vehicle for political argument and religious conviction.",
+    connection:"Milton wrote Paradise Lost after the Puritans lost power — it is about the fall of Satan and humanity, but also reflects his personal grief at the failure of the Puritan republic. He was blind, politically defeated, and broken, yet wrote his greatest work. Literature became a way to process political defeat and find meaning in loss. Bunyan's Pilgrim's Progress showed that personal spiritual journey matters more than worldly power.",
+    works:["Paradise Lost","Paradise Regained","Areopagitica","Pilgrim's Progress","Samson Agonistes"],
+    writers:"John Milton · John Bunyan · Andrew Marvell · George Herbert"
+  },
+  {
+    num:"05", icon:"👑", era:"middle",
+    name:"The Restoration & 18th Century",
+    period:"1660 – 1785 AD",
+    iconBg:"rgba(90,50,10,0.25)",
+    background:"King Charles II was restored to the throne in 1660. After years of Puritan strictness, society swung dramatically to excess — parties, fashion, wit, and pleasure. The Age of Reason (Enlightenment) followed: scientists, philosophers, and thinkers believed human reason could solve all problems. Newton's discoveries made people trust science and logic above everything.",
+    society:"Coffee houses became centers of debate, wit, and political discussion. A new reading public grew as literacy spread — newspapers, magazines, and novels appeared for the first time. The middle class exploded in size and influence. Reason, logic, and science were admired. Emotion and superstition were looked down upon. Society was extremely class-conscious with rigid social rules governing behavior.",
+    characteristics:"Wit, satire, and comedy dominated drama. The novel was born as a major literary form. Satire mocked politicians, society, and human foolishness with sharp intelligence. Neoclassicism — imitating ancient Greek and Roman elegance, order, and balance. Reason always over emotion. Clear, balanced, logical writing was valued above all. The essay became a popular intellectual form.",
+    connection:"As the middle class grew and literacy spread, ordinary people wanted stories about ordinary life — so the realistic novel was born. As politics became messy and corrupt, writers like Swift used devastating satire as a weapon — Gulliver's Travels was not just fantasy, it was sharp political attack. Coffee-house culture of rational debate directly fed a new culture of literary journalism and criticism.",
+    works:["Gulliver's Travels","Robinson Crusoe","The Rape of the Lock","Tom Jones","Pamela","The Beggar's Opera","The Spectator"],
+    writers:"Jonathan Swift · Alexander Pope · Daniel Defoe · Henry Fielding · Samuel Johnson · Samuel Richardson"
+  },
+  {
+    num:"06", icon:"🌿", era:"modern",
+    name:"The Romantic Age",
+    period:"1785 – 1830 AD",
+    iconBg:"rgba(70,30,90,0.25)",
+    background:"Two huge revolutions shook the world: the American Revolution (1776) and the French Revolution (1789). The Industrial Revolution transformed Britain — factories, cities, and coal mines replaced the countryside. Workers lived in terrible conditions. Romanticism was born as a passionate reaction against cold reason and the ugliness of industrialism.",
+    society:"Cities were dark, smoky, and dangerously overcrowded. Children worked in factories for long hours. The gap between rich and poor was enormous and visible to all. But new ideals of freedom, equality, and individual rights were powerfully in the air. People began to romanticize nature as pure, healing, and spiritually restorative — the exact opposite of dirty industrial cities.",
+    characteristics:"Emotion over reason — feel first, think second. Nature as beautiful, spiritual, and healing. The individual's inner life and imagination matter supremely. Interest in the supernatural, mystery, and the exotic past. Imagination is the highest human faculty — greater than logic. The common person, especially the rural poor, deserves dignity in literature. Lyric poetry expressing personal deep feeling dominated.",
+    connection:"As factories poisoned the landscape, Romantic poets turned to nature as a spiritual refuge — Wordsworth's Lake District was his answer to Manchester's mills. As the French Revolution promised freedom but delivered the Reign of Terror, poets felt disillusioned — giving Romantic poetry its beautiful melancholy. Blake's 'dark Satanic mills' literally described the industrial factories ruining England's 'green and pleasant land.'",
+    works:["Songs of Innocence and Experience","Ode to a Nightingale","The Prelude","Frankenstein","Pride and Prejudice","Lyrical Ballads","Don Juan","Kubla Khan"],
+    writers:"William Blake · Wordsworth · Coleridge · John Keats · P.B. Shelley · Lord Byron · Jane Austen · Mary Shelley"
+  },
+  {
+    num:"07", icon:"🏭", era:"modern",
+    name:"The Victorian Age",
+    period:"1830 – 1901 AD",
+    iconBg:"rgba(20,50,70,0.25)",
+    background:"Queen Victoria's reign was Britain's most powerful era — the British Empire covered a quarter of the entire world. Industrialization was complete. Railways, telegraphs, and factories changed how people lived. In 1859, Darwin published 'On the Origin of Species,' shaking religious belief to its foundations. Social reform movements grew in response to terrible visible poverty.",
+    society:"Enormous wealth for some, extreme poverty for millions of others. Child labor, slums, and disease were common. But also: growing education, social reform movements, and women beginning to demand rights. The Church's authority weakened due to Darwin's science. Strict Victorian moral codes governed public behavior — often hypocritically. The empire brought global awareness but also colonial guilt.",
+    characteristics:"The novel was king — long, detailed, realistic stories about society. Social criticism — exposing poverty, injustice, and hypocrisy was a primary literary purpose. Morality and duty were constant central themes. Realism — write life as it actually is, not idealized. Gothic fiction explored dark psychology. The dramatic monologue was a new poetic form. Serialized fiction in magazines made literature widely accessible.",
+    connection:"Because society had such extreme inequality, novelists like Dickens used fiction to shock middle-class readers into caring about the poor — Oliver Twist put child poverty on everyone's conscience. Darwin's challenge to religion made Victorian literature full of doubt and moral searching. The double life (respectability hiding secret vice) became a key literary theme — Jekyll and Hyde, Dorian Gray — reflecting Victorian hypocrisy.",
+    works:["Oliver Twist","Jane Eyre","Middlemarch","Great Expectations","Wuthering Heights","Dracula","Jekyll and Hyde","In Memoriam","The Picture of Dorian Gray"],
+    writers:"Charles Dickens · George Eliot · Charlotte Brontë · Emily Brontë · Thomas Hardy · Oscar Wilde · Tennyson · Robert Browning"
+  },
+  {
+    num:"08", icon:"✦", era:"modern",
+    name:"The Modern Age",
+    period:"1901 – 1945 AD",
+    iconBg:"rgba(80,30,10,0.25)",
+    background:"Two World Wars destroyed the old world order utterly. Millions died in the trenches of World War I (1914–18) — the most industrialized slaughter in history. Old empires collapsed. Sigmund Freud revealed the unconscious mind, showing humans are not the rational beings they believed. Einstein changed how we understand reality. Traditional society and all its values seemed shattered beyond repair.",
+    society:"After WWI, people were traumatized and profoundly disillusioned — old beliefs in God, empire, reason, and progress had all catastrophically failed. Women won the right to vote. Jazz, cinema, and modernity arrived with disorienting speed. The Great Depression (1929) created mass poverty and despair. Artists rejected everything traditional and experimented radically to express a broken, fragmented world.",
+    characteristics:"Stream of consciousness — writing as the mind actually thinks, in fragments and associations, not neat sentences. Fragmented structure — no tidy plot, just pieces of experience. Subjectivity — truth is different for each person. Dense allusions to history, myth, and other literature. Experimentation with time, perspective, and narrative. Alienation and loss of faith in grand narratives of progress.",
+    connection:"The horror of WWI — millions of young men killed pointlessly in mud — destroyed faith in reason, progress, and moral order. So writers stopped writing in neat, orderly, rational ways. Woolf wrote in flowing, interrupted thoughts; Eliot's The Waste Land is in fragmented images — because traumatized minds cannot think in tidy stories. Freud's unconscious mind gave writers permission to explore irrational desires and repressed memories as equally valid as rational thought.",
+    works:["Mrs Dalloway","To the Lighthouse","Ulysses","The Waste Land","1984","Brave New World","Sons and Lovers","A Passage to India"],
+    writers:"Virginia Woolf · James Joyce · T.S. Eliot · D.H. Lawrence · E.M. Forster · W.B. Yeats · George Orwell · Aldous Huxley"
+  }
+];
+
+function buildCard(age, idx) {
+  const card = document.createElement('div');
+  card.className = 'age-card';
+  card.dataset.era = age.era;
+  card.style.animationDelay = (idx * 0.07) + 's';
+
+  card.innerHTML = `
+    <div class="age-header" role="button" aria-expanded="false" tabindex="0">
+      <div class="age-num">${age.num}</div>
+      <div class="age-icon" style="background:${age.iconBg}">${age.icon}</div>
+      <div class="age-title-wrap">
+        <div class="age-name">${age.name}</div>
+        <div class="age-period">${age.period}</div>
+      </div>
+      <div class="age-arrow">▾</div>
+    </div>
+    <div class="age-body">
+      <div class="age-body-inner">
+        <div class="sections-grid">
+          <div class="section-box">
+            <div class="section-label">◆ Historical Background</div>
+            <div class="section-text">${age.background}</div>
+          </div>
+          <div class="section-box">
+            <div class="section-label">◆ Society & Daily Life</div>
+            <div class="section-text">${age.society}</div>
+          </div>
+          <div class="section-box full">
+            <div class="section-label">◆ Literary Characteristics</div>
+            <div class="section-text">${age.characteristics}</div>
+          </div>
+        </div>
+        <div class="connection-box">
+          <div class="connection-label">🔗 How Society Shaped Literature</div>
+          <div class="connection-text">${age.connection}</div>
+        </div>
+        <div class="section-label" style="margin-top:1rem;">◆ Key Works</div>
+        <div class="works-row">${age.works.map(w=>`<span class="work-pill">${w}</span>`).join('')}</div>
+        <div class="writers-line" style="margin-top:1rem;"><strong>Key Writers &nbsp;</strong>${age.writers}</div>
+      </div>
+    </div>
+  `;
+
+  const header = card.querySelector('.age-header');
+  const body = card.querySelector('.age-body');
+
+  function toggle() {
+    const isOpen = card.classList.contains('open');
+    if (isOpen) {
+      body.style.maxHeight = body.scrollHeight + 'px';
+      requestAnimationFrame(() => { body.style.maxHeight = '0'; });
+      card.classList.remove('open');
+      header.setAttribute('aria-expanded','false');
+    } else {
+      card.classList.add('open');
+      header.setAttribute('aria-expanded','true');
+      body.style.maxHeight = body.scrollHeight + 'px';
+      body.addEventListener('transitionend', () => {
+        if (card.classList.contains('open')) body.style.maxHeight = 'none';
+      }, { once: true });
+    }
+  }
+
+  header.addEventListener('click', toggle);
+  header.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+
+  return card;
+}
+
+const list = document.getElementById('mainList');
+let cards = [];
+
+ages.forEach((age, idx) => {
+  const card = buildCard(age, idx);
+  list.appendChild(card);
+  cards.push(card);
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach((card, i) => {
+      const show = filter === 'all' || card.dataset.era === filter;
+      card.style.display = show ? 'block' : 'none';
+      if (show) { card.style.animationDelay = '0s'; }
+    });
+  });
+});
+</script>
+</body>
+</html>
